@@ -1,0 +1,21 @@
+version: "3"
+
+services:
+
+  nginx:
+    image: nginx
+    ports:
+      - "8080:80"
+
+  mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+
+  app-python:
+    image: python:3.9
+    command: python -m http.server 5000
+    ports:
+      - "5000:5000"
